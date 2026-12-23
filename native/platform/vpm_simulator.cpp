@@ -1285,9 +1285,9 @@ std::atomic<bool> g_prewarmRefillThrottledLogged {false};
 // Kirin 9010 / 16 GB devices can reach Home Screen with Unity and other host
 // apps already using most of RAM. Keep the initial boot burst, but after Home
 // Screen is ready stop refilling the foreground slot pool while the host has
-// less than 3 GiB available. Already-prewarmed slots remain usable; the pool
+// less than 3.5 GiB available. Already-prewarmed slots remain usable; the pool
 // simply drains instead of continuously competing with the foreground app.
-constexpr uint64_t kPrewarmRefillMinAvailKb = 3ULL * 1024ULL * 1024ULL;
+constexpr uint64_t kPrewarmRefillMinAvailKb = 3584ULL * 1024ULL;
 
 uint64_t HostAvailableMemoryKbForPrewarm() {
 #if defined(__linux__) || defined(__OHOS__)
